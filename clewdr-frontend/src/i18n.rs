@@ -5,14 +5,14 @@ use leptos::prelude::*;
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Locale {
     En,
-    Zh,
+    Pt,
 }
 
 impl Locale {
     pub fn code(self) -> &'static str {
         match self {
             Self::En => "en",
-            Self::Zh => "zh",
+            Self::Pt => "pt",
         }
     }
 }
@@ -49,24 +49,24 @@ fn load_locale(json: &str) -> FlatMap {
 pub struct I18n {
     locale: RwSignal<Locale>,
     en: StoredValue<FlatMap>,
-    zh: StoredValue<FlatMap>,
+    pt: StoredValue<FlatMap>,
 }
 
 impl I18n {
     fn new() -> Self {
         let lang = crate::storage::get("lang").unwrap_or_default();
-        let locale = if lang == "zh" { Locale::Zh } else { Locale::En };
+        let locale = if lang == "pt" { Locale::Pt } else { Locale::En };
         Self {
             locale: RwSignal::new(locale),
             en: StoredValue::new(load_locale(include_str!("../locales/en.json"))),
-            zh: StoredValue::new(load_locale(include_str!("../locales/zh.json"))),
+            pt: StoredValue::new(load_locale(include_str!("../locales/pt.json"))),
         }
     }
 
     pub fn t(&self, key: &str) -> String {
         let raw = match self.locale.get() {
             Locale::En => self.en,
-            Locale::Zh => self.zh,
+            Locale::Pt => self.pt,
         };
         raw.read_value()
             .get(key)

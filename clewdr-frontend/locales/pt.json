@@ -1,0 +1,177 @@
+{
+  "app": {
+    "title": "ClewdR",
+    "footer": "© {{year}} ClewdR - Todos os direitos reservados",
+    "buyMeCoffee": "Pague-me um café"
+  },
+  "auth": {
+    "title": "Autenticação Necessária",
+    "description": "Faça login com seu token de autenticação para acessar os recursos do ClewdR.",
+    "token": "Token de Autenticação",
+    "tokenPlaceholder": "Digite seu token de autenticação...",
+    "previousToken": "Token anterior:",
+    "clear": "Limpar",
+    "submitButton": "Autenticar",
+    "verifying": "Verificando...",
+    "success": "Autenticação realizada com sucesso!",
+    "invalid": "Token inválido. Tente novamente.",
+    "error": "Falha na autenticação: {{message}}",
+    "enterToken": "Digite um token de autenticação",
+    "authTitle": "Status da Autenticação",
+    "loggedInMessage": "Você está conectado e tem acesso a todos os recursos.",
+    "logout": "Sair",
+    "passwordChanged": "Aviso: Você foi desconectado porque sua senha foi alterada. Faça login com as novas credenciais."
+  },
+  "tabs": {
+    "claude": "Claude",
+    "config": "Configurações",
+    "auth": "Autenticação"
+  },
+  "claudeTab": {
+    "submit": "Enviar Cookie",
+    "status": "Status dos Cookies"
+  },
+  "cookieSubmit": {
+    "value": "Valor do Cookie",
+    "placeholder": "Cole seu cookie aqui...",
+    "placeholderMulti": "Cole seus cookies aqui (um por linha)...",
+    "description": "Informe a string completa do cookie incluindo todos os parâmetros necessários.",
+    "descriptionMulti": "Informe vários cookies, um por linha. Cada cookie será processado individualmente.",
+    "submitting": "Enviando...",
+    "submitButton": "Enviar Cookies",
+    "success": "Cookie enviado com sucesso!",
+    "allSuccess": "Todos os {{count}} cookies foram enviados com sucesso!",
+    "allFailed": "Falha ao enviar todos os {{count}} cookies.",
+    "partialSuccess": "{{successCount}} de {{total}} cookies enviados com sucesso ({{errorCount}} falharam).",
+    "resultDetails": "Detalhes do envio",
+    "error": {
+      "empty": "Informe pelo menos um cookie",
+      "format": "Formato de cookie inválido",
+      "auth": "Falha na autenticação. Defina um token de autenticação válido.",
+      "server": "Erro no servidor."
+    }
+  },
+  "cookieStatus": {
+    "title": "Status dos Cookies",
+    "total": "Total:",
+    "refresh": "Atualizar",
+    "refreshing": "Atualizando...",
+    "forceRefreshing": "Forçando atualização...",
+    "refreshTooltip": "Atualizar dados (Ctrl/⌘+Clique para forçar atualização do cache)",
+    "sections": {
+      "valid": "Cookies Válidos",
+      "inUse": "Cookies em Uso",
+      "exhausted": "Cookies Esgotados",
+      "invalid": "Cookies Inválidos"
+    },
+    "status": {
+      "available": "Disponível",
+      "used": "Usado por {{time}}",
+      "resets": "Reinicia às {{time}}",
+      "cooldownFull": "Cooldown completo",
+      "cooldownOpus": "Cooldown do Opus",
+      "cooldownSonnet": "Cooldown do Sonnet",
+      "unknownReset": "Horário de reinício desconhecido",
+      "reasons": {
+        "freAccount": "Conta gratuita",
+        "disabled": "Organização desativada",
+        "banned": "Banido",
+        "invalid": "Inválido",
+        "restricted": "Restrito até",
+        "rateLimited": "Limite atingido até",
+        "unknown": "Desconhecido"
+      }
+    },
+    "usage": {
+      "currentInput": "Tokens de entrada atuais",
+      "currentOutput": "Tokens de saída atuais",
+      "totalInput": "Total de tokens de entrada",
+      "totalOutput": "Total de tokens de saída",
+      "sonnetInput": "Tokens de entrada Sonnet",
+      "sonnetOutput": "Tokens de saída Sonnet",
+      "opusInput": "Tokens de entrada Opus",
+      "opusOutput": "Tokens de saída Opus"
+    },
+    "quota": {
+      "session": "Uso da sessão",
+      "sevenDay": "Uso em 7 dias",
+      "sevenDaySonnet": "Uso Sonnet em 7 dias",
+      "sevenDayOpus": "Uso Opus em 7 dias",
+      "total": "Uso total",
+      "resetsAt": "Reinicia em"
+    },
+    "meta": {
+      "summary": "Detalhes"
+    },
+    "noCookies": "Nenhum cookie",
+    "deleteConfirm": "Tem certeza de que deseja excluir este cookie?",
+    "copy": "Copiar para a área de transferência"
+  },
+  "config": {
+    "title": "Configurações",
+    "saving": "Salvando...",
+    "saveButton": "Salvar Configurações",
+    "success": "Configurações salvas com sucesso",
+    "error": "Falha ao salvar configurações",
+    "passwordChanged": "A senha da API foi alterada",
+    "adminPasswordChanged": "Senha de administrador alterada. Você será redirecionado para a página de login.",
+    "retry": "Tentar novamente",
+    "noData": "Nenhum dado de configuração disponível.",
+    "sections": {
+      "server": {
+        "title": "Configurações do Servidor",
+        "description": "Estas configurações exigem reinicialização para entrar em vigor.",
+        "ip": "Endereço IP",
+        "port": "Porta"
+      },
+      "app": {
+        "title": "Configurações do Aplicativo",
+        "checkUpdate": "Verificar atualizações",
+        "autoUpdate": "Atualização automática"
+      },
+      "network": {
+        "title": "Configurações de Rede",
+        "password": "Senha da API",
+        "adminPassword": "Senha de Administrador",
+        "proxy": "Proxy (opcional)",
+        "proxyPlaceholder": "http://proxy:porta",
+        "rproxy": "Proxy Reverso (opcional)",
+        "rproxyPlaceholder": "https://exemplo.com"
+      },
+      "api": {
+        "title": "Configurações da API",
+        "maxRetries": "Máximo de Tentativas",
+        "preserveChats": "Preservar Conversas",
+        "webSearch": "Busca na Web",
+        "webCountTokens": "Habilitar count_tokens na web",
+        "sanitizeMessages": "Sanitizar mensagens (remover espaços extras)"
+      },
+      "cookie": {
+        "title": "Configurações de Cookie",
+        "skipFirstWarning": "Ignorar Primeiro Aviso",
+        "skipSecondWarning": "Ignorar Segundo Aviso",
+        "skipRestricted": "Ignorar Restritos",
+        "skipFree": "Ignorar Não-Pro",
+        "skipRateLimit": "Ignorar Rate Limit",
+        "skipNormalPro": "Ignorar Pro Normal"
+      },
+      "prompt": {
+        "title": "Configurações de Prompt",
+        "realRoles": "Usar Papéis Reais",
+        "customH": "Human Personalizado (opcional)",
+        "customA": "Assistant Personalizado (opcional)",
+        "customPrompt": "Prompt Personalizado do Claude Web",
+        "customPromptPlaceholder": "Usado apenas no campo prompt da requisição Claude Web",
+        "customSystem": "System Prompt Inicial (Claude Code/API)",
+        "customSystemPlaceholder": "Inserido antes do conteúdo system upstream; deixe em branco para desativar"
+      }
+    }
+  },
+  "common": {
+    "loading": "Carregando...",
+    "error": "Erro: {{message}}",
+    "reveal": "Mostrar",
+    "hide": "Ocultar",
+    "copy": "Copiar para a área de transferência"
+  }
+}

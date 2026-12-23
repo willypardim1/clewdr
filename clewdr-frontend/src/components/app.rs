@@ -225,9 +225,9 @@ fn LanguageSelector() -> impl IntoView {
                 on:click=move |_| i18n.set_locale(Locale::En)
             >"EN"</button>
             <button
-                class=move || if i18n.locale() == Locale::Zh { "lang-btn on" } else { "lang-btn off" }
-                on:click=move |_| i18n.set_locale(Locale::Zh)
-            >"中文"</button>
+                class=move || if i18n.locale() == Locale::Pt { "lang-btn on" } else { "lang-btn off" }
+                on:click=move |_| i18n.set_locale(Locale::Pt)
+            >"PT"</button>
         </div>
     }
 }
