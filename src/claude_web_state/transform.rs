@@ -209,6 +209,9 @@ fn merge_messages(msgs: Vec<Message>, system: &str) -> Option<Merged> {
                         }
                         None
                     }
+                    ContentBlock::Document { source, title, .. } => {
+                        extract_document_block(&source, title.as_deref(), &mut imgs)
+                    }
                     _ => None,
                 })
                 .collect::<Vec<_>>()
@@ -280,5 +283,105 @@ fn merge_system(sys: Value) -> String {
             .collect::<Vec<_>>()
             .join("\n"),
         _ => String::new(),
+    }
+}
+
+/// Converts an Anthropic `document` content block into either an uploaded
+/// binary attachment (`imgs`) or inline text for Claude Web.
+fn extract_document_block(
+    source: &Value,
+    title: Option<&str>,
+    imgs: &mut Vec<ImageSource>,
+) -> Option<String> {
+    let kind = source.get("type").and_then(Value::as_str).unwrap_or("");
+    match kind {
+        "base64" => {
+            let data = source.get("data").and_then(Value::as_str)?.trim();
+            if data.is_empty() {
+                return None;
+            }
+            let media_type = source
+                .get("media_type")
+                .and_then(Value::as_str)
+                .unwrap_or("application/pdf")
+                .to_string();
+            imgs.push(ImageSource::Base64 {
+                media_type,
+                data: data.to_string(),
+            });
+            None
+        }
+        "url" => {
+            let url = source.get("url").and_then(Value::as_str)?;
+            if let Some(img) = ImageSource::from_data_url(url) {
+                imgs.push(img);
+            } else {
+                warn!("Unsupported document url source");
+            }
+            None
+        }
+        "text" => {
+            let data = source.get("data").and_then(Value::as_str)?.trim();
+            if data.is_empty() {
+                return None;
+            }
+            Some(match title.map(str::trim).filter(|t| !t.is_empty()) {
+                Some(t) => format!("[{t}]\n{data}"),
+                None => data.to_string(),
+            })
+        }
+        "content" => {
+            let body = match source.get("content") {
+                Some(Value::String(s)) => s.trim().to_string(),
+                Some(Value::Array(items)) => items
+                    .iter()
+                    .filter_map(|item| item.get("text").and_then(Value::as_str))
+                    .map(str::trim)
+                    .filter(|s| !s.is_empty())
+                    .collect::<Vec<_>>()
+                    .join("\n"),
+                _ => String::new(),
+            };
+            if body.is_empty() {
+                return None;
+            }
+            Some(match title.map(str::trim).filter(|t| !t.is_empty()) {
+                Some(t) => format!("[{t}]\n{body}"),
+                None => body,
+            })
+        }
+        _ => {
+            warn!("Unsupported document source type: {kind}");
+            None
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn extracts_base64_and_content_documents() {
+        let mut imgs = Vec::new();
+        let pdf = serde_json::json!({
+            "type": "base64",
+            "media_type": "application/pdf",
+            "data": "JVBERi0xLjQK"
+        });
+        assert_eq!(extract_document_block(&pdf, Some("laudo.pdf"), &mut imgs), None);
+        assert_eq!(imgs.len(), 1);
+
+        let content_doc = serde_json::json!({
+            "type": "content",
+            "content": [
+                {"type": "text", "text": "Pagina 1"},
+                {"type": "text", "text": "Pagina 2"}
+            ]
+        });
+        assert_eq!(
+            extract_document_block(&content_doc, Some("CNIS"), &mut imgs).as_deref(),
+            Some("[CNIS]\nPagina 1\nPagina 2")
+        );
     }
 }
